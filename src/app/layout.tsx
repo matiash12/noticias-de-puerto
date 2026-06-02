@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import Navbar from '../components/Navbar' // <-- Ajusta la ruta si tu Navbar está en otro lado
 import Footer from '../components/Footer' // <-- Importamos el nuevo Footer
+import { Analytics } from '@vercel/analytics/react' // 🚀 1. IMPORTAMOS LAS ANALÍTICAS
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -28,6 +29,9 @@ export default function RootLayout({
         </div>
 
         <Footer />
+
+        {/* 🚀 2. AGREGAMOS EL COMPONENTE DE VERCEL AQUÍ ANTES DE CERRAR EL BODY */}
+        <Analytics />
       </body>
     </html>
   )
